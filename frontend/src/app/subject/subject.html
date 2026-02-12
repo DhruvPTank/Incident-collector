@@ -1,0 +1,54 @@
+<nz-card nzTitle="Add New Subject">
+  <div nz-row>
+    <form nz-form nz-col nzSpan="8" [formGroup]="subjectForm" (ngSubmit)="submitForm()">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Please input Subject in Gujarati!">
+          <nz-input-group nzSize="large">
+            <input type="text" nz-input placeholder="Subject In Gujarati" formControlName="subjectGujarati" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Please input Subject in English!">
+          <nz-input-group nzSize="large">
+            <input type="text" nz-input placeholder="Subject In English" formControlName="subjectEnglish" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <button nzSize="large" nz-button nzType="primary">Submit New Subject</button>
+    </form>
+
+    <nz-table
+      [nzPageSizeOptions]="[1,5,10,15,20]"
+      [nzPageSize]="pageSize()"
+      [nzPageIndex]="pageIndex()"
+      [nzFrontPagination]="false"
+      [nzTotal]="total()"
+      [nzData]="data()"
+      (nzQueryParams)="onPaginationChange($event)"
+      nzShowSizeChanger
+      nzBordered="true"
+      nzSize="middle"
+      nzTableLayout="fixed"
+      nz-col nzSpan="15" nzOffset="1"
+    >
+      <ng-template #empty>
+        <nz-empty nzNotFoundImage="simple"></nz-empty>
+      </ng-template>
+      <thead>
+        <tr style="text-align: center;">
+          <th nzWidth="80px">No</th>
+          <th nzColumnKey="sub_english" [nzSortFn]="true">Subject</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (data of data(); track data.sub_english; let idx = $index) {
+        <tr>
+          <td>{{ ((pageIndex()-1)*pageSize()) + idx+1 }}</td>
+          <td>{{ data.subject }}</td>
+        </tr>
+        }
+      </tbody>
+    </nz-table>
+  </div>
+</nz-card>

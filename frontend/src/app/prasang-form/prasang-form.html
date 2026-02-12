@@ -1,0 +1,69 @@
+<nz-card nzTitle="Prasang Details">
+  <form nz-form [nzLayout]="'vertical'" [formGroup]="prasangForm"
+    (ngSubmit)="prasang ? updatePrasang() : submitForm()">
+    <nz-form-item>
+      <nz-form-label>Prasang Date</nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzSize="large">
+          <nz-date-picker nzFormat="dd-MM-y" [nzDisabledDate]="disableDate"
+            formControlName="prasangDate"
+            nzSize="large"></nz-date-picker>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>Subject</nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzSize="large">
+          <nz-select nzSize="large" nzShowSearch formControlName="subject"
+            nzAllowClear
+            nzPlaceHolder="Select a Prasang Subject">
+            @for(sub of subjects(); track sub.label){
+            <nz-option [nzLabel]="sub.label"
+              [nzValue]="sub.value"></nz-option>
+            }
+          </nz-select>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+     <nz-form-item>
+      <nz-form-label nzRequired>Prasang Title
+      </nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzSize="large">
+          <textarea nz-input formControlName="prasangTitle"
+            placeholder="Prasang Title"></textarea>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>Prasang Details
+        <span class="word-count">({{textLength}}/10)</span>
+      </nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzSize="large">
+          <textarea nz-input formControlName="prasangDetails"
+            placeholder="Prasang Details"></textarea>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control>
+        <nz-input-group nzSize="large">
+          <nz-upload nzAccept="image/*,audio/*,.pdf" nzType="drag" nz
+            [(nzFileList)]="fileList"
+            [nzMultiple]="true" [nzBeforeUpload]="uploadHandler">
+            <p class=" ant-upload-drag-icon">
+              <nz-icon nzType="inbox" />
+            </p>
+            <p class="ant-upload-text">Click or drag file to this area to
+              upload</p>
+            <p class="ant-upload-hint">Upload your prasang related files here</p>
+          </nz-upload>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+    <button [disabled]="!prasangForm.valid" nzSize="large" nz-button
+      nzType="primary"> {{ prasang ? 'Update' : 'Submit' }}</button>
+  </form>
+</nz-card>

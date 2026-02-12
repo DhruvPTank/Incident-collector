@@ -1,0 +1,55 @@
+<div class="logo">
+  <a>
+    <img src="/ytk21.png" alt="logo">
+    <!-- <img src="/baps.svg" alt="logo"> -->
+  </a>
+</div>
+<ul nz-menu class="top-nav" nzTheme="dark" nzMode="horizontal">
+  @if(!user()) {
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/login">
+    Login
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/register">
+    Register
+  </li>
+  }
+  @if (user()) {
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/prasang-form">
+    Prasang Form
+  </li>
+  @if (!user()?.is_admin ) {
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/my-prasangs">
+    My Prasangs
+  </li>
+  }
+  @else {
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/prasang-list">
+    Prasang List
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/users">
+    Users
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/subject">
+    Add New Subject
+  </li>
+  }
+  }
+</ul>
+@if (user()) {
+<div class="user-details">
+  <div class="user-name">
+    <span>Jay Swaminarayan</span>
+    @if (!user()?.is_admin) {
+    <span class="user-id"><small>{{user()?.ytkid}}</small></span>
+    }
+  </div>
+  <nz-avatar nz-dropdown [nzSize]="48" [nzDropdownMenu]="menu" nzPlacement="bottomRight"
+    nzIcon="user"></nz-avatar>
+  <nz-dropdown-menu #menu="nzDropdownMenu">
+    <ul nz-menu>
+      <li nz-menu-item nzDisabled> <nz-icon nzType="user" /> My Profile</li>
+      <li nz-menu-item (click)="logout()"> <nz-icon nzType="logout" /> Logout</li>
+    </ul>
+  </nz-dropdown-menu>
+</div>
+}

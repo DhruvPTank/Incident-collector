@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+
+nz-card {
+    border-radius: 12px !important;
+}
+
+button {
+    border-radius: 8px !important;
+}
+
+a {
+    text-decoration: underline;
+}
+
+.ant-card-actions {
+    border-bottom-left-radius: 24px !important;
+    border-bottom-right-radius: 24px !important;
+}
+
+.ant-descriptions-item-label {
+    font-weight: 600 !important;
+}

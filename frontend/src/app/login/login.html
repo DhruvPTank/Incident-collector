@@ -1,0 +1,33 @@
+<nz-card nzTitle="Login">
+    <form nz-form [formGroup]="loginForm" class="login-form" (ngSubmit)="submitForm()">
+        <nz-form-item>
+            <nz-form-control nzErrorTip="Please input your username!">
+                <nz-input-group nzSize="large" nzPrefixIcon="user">
+                    <input type="text" nz-input formControlName="ytkid" placeholder="Username"
+                        (input)="loginForm.get('ytkid')?.setValue($any($event.target).value.toUpperCase(), { emitEvent: false })" />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+            <nz-form-control nzErrorTip="Please input your Password!">
+                <nz-input-group nzSize="large" nzPrefixIcon="lock">
+                    <input [type]="showPassword ? 'text' : 'password'" nz-input formControlName="password"
+                        placeholder="Password" />
+                    <i nz-icon nzTheme="outline" [nzType]="showPassword ? 'eye-invisible' : 'eye'" role="button"
+                        tabindex="0" (click)="togglePassword()" (keydown.enter)="togglePassword()"
+                        style="cursor: pointer; margin-left:8px; font-size:16px"></i>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+        <button nzSize="large" nz-button class="login-form-button" [nzType]="'primary'">Log in</button>
+        <div class="login-form-margin">
+            <button nz-button disable nzType="link">
+                <a routerLink="/register">Register</a>
+            </button>
+            |
+            <button nz-button nzType="link">
+                <a routerLink="/forgot-password">Forgot password</a>
+            </button>
+        </div>
+    </form>
+</nz-card>

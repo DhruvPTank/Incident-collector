@@ -1,0 +1,17 @@
+<nz-card nzHoverable="false" [nzActions]="[approveButton, rejectButton]">
+  <app-prasang-display [prasang]="prasang()">
+    <nz-segmented grade [nzOptions]="grades" [(ngModel)]="selectedGrade">
+    </nz-segmented>
+  </app-prasang-display>
+</nz-card>
+<ng-template #approveButton>
+  <button nz-button nzType="link" (click)="approvePrasang()"
+    [disabled]="!selectedGrade()">
+    <span>Approve</span>
+  </button>
+</ng-template>
+<ng-template #rejectButton>
+  <button nz-button nzType="link" (click)="rejectPrasang()">
+    <span class="reject">Reject</span>
+  </button>
+</ng-template>

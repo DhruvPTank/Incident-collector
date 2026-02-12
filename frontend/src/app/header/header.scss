@@ -1,0 +1,84 @@
+:host {
+    display: flex;
+    align-items: center;
+    color: #fff;
+}
+
+.top-nav {
+    line-height: 48px;
+    flex: 1;
+
+    li {
+        border-radius: 16px;
+        margin: 0 2px;
+    }
+}
+
+.logo {
+    float: left;
+    height: 64px;
+    padding-right: 24px;
+    line-height: 64px;
+}
+
+.logo img {
+    display: inline-block;
+    height: 48px;
+    width: 48px;
+    vertical-align: middle;
+    background-color: #fafafa;
+    border-radius: 50%;
+    outline: solid 3px #ff4c00;
+    box-shadow: 0px 4px 5px #333;
+}
+
+.logo h1 {
+    display: inline-block;
+    margin: 0 0 0 15px;
+    font-weight: 600;
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+.user-details {
+    margin-left: auto;
+}
+
+nz-header {
+    display: flex;
+    align-items: center;
+}
+
+.user-details {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+
+    span {
+        margin-right: 12px;
+    }
+}
+
+.user-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.5rem;
+    padding: 0 16px;
+
+    .user-id {
+        background-color: #ff4c00;
+        padding: 4px 8px;
+        border-radius: 16px;
+        max-height: 1.5rem;
+        line-height: 1rem;
+    }
+}
+
+nz-avatar {
+    background-color: #fafafa;
+    font-size: large;
+    color: #ff4c00;
+    cursor: pointer;
+}

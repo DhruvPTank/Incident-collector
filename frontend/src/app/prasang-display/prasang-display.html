@@ -1,0 +1,39 @@
+<nz-descriptions nzSize="small" nzBordered nzLayout="horizontal">
+    <nz-descriptions-item nzTitle="YTKID">{{prasang().ytkid}}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Prasang Date">
+        {{prasang().prasang_date | date:'dd-MM-yyyy'}}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Subject">
+        {{getSubjectType(prasang().subject || '')}}
+    </nz-descriptions-item>
+     <nz-descriptions-item nzTitle="Prasang Title">
+        {{getSubjectType(prasang().prasang_title || '')}}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzSpan="3" nzTitle="Details">
+        {{prasang().details}}
+    </nz-descriptions-item>
+
+    @if (prasang().status != 'pending') {
+    <nz-descriptions-item nzSpan="3" nzTitle="Status">
+        <nz-tag [nzColor]="getTagcolor(prasang().status)">
+            {{prasang().status}}
+        </nz-tag>
+    </nz-descriptions-item>
+    }
+    @if(files().length) {
+    <nz-descriptions-item nzSpan="3" nzTitle="Files">
+        @for (file of files(); track file.id) {
+        <a [href]="file.file_path" target="_blank">{{file.file_name}}</a>
+        <br>
+        }
+    </nz-descriptions-item>
+    }
+    <nz-descriptions-item nzTitle="Submit Date">
+        {{prasang().timestamp | date:'dd-MM-yyyy'}}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle=" Grade">
+        <ng-content select="[grade]">
+            {{ prasang().grade ?? '-' }}
+        </ng-content>
+    </nz-descriptions-item>
+</nz-descriptions>

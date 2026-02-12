@@ -1,0 +1,46 @@
+<nz-table [nzPageSizeOptions]="[1,5,10,15,20]" [nzLoading]="false" [nzPageSize]="pageSize()" nzShowSizeChanger
+  [nzPageIndex]="pageIndex()" [nzFrontPagination]="false" [nzTotal]="total()" nzBordered="true" [nzNoResult]="empty"
+  nzSize="middle" [nzData]="prasangList()" (nzQueryParams)="onPaginationChange($event)" nzTableLayout="fixed">
+  <ng-template #empty>
+    <nz-empty nzNotFoundImage="simple" />
+  </ng-template>
+  <thead>
+    <tr style="text-align: center;">
+      <th nzWidth="80px">No</th>
+      <th>YTKID</th>
+      <th>Subject</th>
+      <th>Prasang Title</th>
+      <th nzColumnKey="prasang_date" [nzSortFn]="true">Prasang Date</th>
+      <th nzWidth="250px">Details</th>
+      <th nzColumnKey="timestamp" [nzSortFn]="true">Submission Date</th>
+      <th nzColumnKey="grade" [nzSortFn]="true">Grade</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of prasangList(); track data.id;let idx = $index) {
+    <tr>
+      <td>{{idx+1}}</td>
+      <td>{{data.ytkid}}</td>
+      <td>{{ getSubjectType(data.subject) }}</td>
+      <td>{{ data.prasang_title || '-'}}</td>
+      <td>{{ data.prasang_date | date:'dd-MM-yyyy' }}</td>
+      <td>{{ data.details.split(' ').slice(0, 5).join(' ') }}... </td>
+      <td>{{ data.timestamp | date:'dd-MM-yy | hh:mm' }}</td>
+      <td>{{ data.grade || '-' }}</td>
+      <td><button nzType="primary" nz-button (click)="openModal(data)">Open</button></td>
+    </tr>
+    }
+  </tbody>
+  @if(prasang()) {
+  <nz-modal nzWidth="80%" [(nzVisible)]="modalVisible" nzTitle="Approve/Reject Prasang" [nzFooter]="null"
+    (nzOnCancel)="closeModal()">
+    <ng-container *nzModalContent>
+      @if (prasang()) {
+      <app-approve-reject-prasang (onDone)="onPrasangUpdate($event)"
+        [prasang]="prasang()!"></app-approve-reject-prasang>
+      }
+    </ng-container>
+  </nz-modal>
+  }
+</nz-table>

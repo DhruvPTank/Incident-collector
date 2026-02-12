@@ -1,0 +1,7 @@
+{
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.js",
+    "src/app/models/types.d.ts"
+  ]
+}

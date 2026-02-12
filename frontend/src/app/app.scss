@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  font-family: Inter
+}
+
+.app-layout {
+  height: 100vh;
+}
+
+
+nz-content {
+  padding: 24px 36px;
+  overflow: auto;
+}
+
+.inner-content {
+  height: 100%;
+  border-radius: 8px;
+}

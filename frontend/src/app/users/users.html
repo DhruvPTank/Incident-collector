@@ -1,0 +1,42 @@
+<nz-card nzTitle="Users">
+  <nz-table
+    [nzPageSizeOptions]="[1,5,10,15,20]"
+    [nzLoading]="false"
+    [nzPageSize]="pageSize()"
+    nzShowSizeChanger
+    [nzPageIndex]="pageIndex()"
+    [nzFrontPagination]="false"
+    [nzTotal]="total()"
+    nzBordered="true"
+    [nzNoResult]="empty"
+    nzSize="middle"
+    [nzData]="data()"
+    (nzQueryParams)="onPaginationChange($event)"
+    nzTableLayout="fixed">
+    <ng-template #empty>
+      <nz-empty nzNotFoundImage="simple" />
+    </ng-template>
+    <thead>
+      <tr style="text-align: center;">
+        <th nzWidth="80px">No</th>
+        <th nzColumnKey="ytkid" [nzSortFn]="true">YTKID</th>
+        <th nzColumnKey="email" [nzSortFn]="true">Email</th>
+        <th nzColumnKey="is_active" [nzSortFn]="true">Active</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (data of data(); track data.ytkid;let idx = $index) {
+      <tr>
+        <td>{{idx+1}}</td>
+        <td>{{ data.ytkid }}</td>
+        <td>{{ data.email }}</td>
+        <td>
+          <nz-tag [nzColor]="data.is_active ? 'green' : 'red'">
+            {{ data.is_active ? 'Active' : 'Inactive' }}
+          </nz-tag>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>

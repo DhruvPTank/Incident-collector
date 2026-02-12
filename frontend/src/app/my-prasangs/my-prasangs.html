@@ -1,0 +1,66 @@
+<nz-card nzTitle="My Prasangs">
+  <nz-table
+    [nzPageSizeOptions]="[1,5,10,15,20]"
+    [nzLoading]="false"
+    [nzPageSize]="pageSize()"
+    nzShowSizeChanger
+    [nzPageIndex]="pageIndex()"
+    [nzFrontPagination]="false"
+    [nzTotal]="total()"
+    nzBordered="true"
+    [nzNoResult]="empty"
+    nzSize="middle"
+    [nzData]="data()"
+    (nzQueryParams)="onPaginationChange($event)"
+    nzTableLayout="fixed">
+    <ng-template #empty>
+      <nz-empty nzNotFoundImage="simple" />
+    </ng-template>
+    <thead>
+      <tr style="text-align: center;">
+        <th nzWidth="60px"></th>
+        <th nzWidth="80px">No</th>
+        <th>Subject</th>
+        <th nzColumnKey="prasang_date" [nzSortFn]="true">Prasang Date</th>
+        <th nzColumnKey="status" [nzSortFn]="true">Status</th>
+        <th nzColumnKey="grade" [nzSortFn]="true">Grade</th>
+        <th nzWidth="250px">Details</th>
+        <th nzColumnKey="timestamp" [nzSortFn]="true">Submission Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (data of data(); track data.id;let idx = $index) {
+      <tr (click)="prasang.set(data); modalVisible.set(true)">
+        <td [nzExpand]="expandSet().has(data.id)"
+          (nzExpandChange)="onExpandChange(data.id, $event)">
+        </td>
+        <td>{{idx+1}}</td>
+        <td>{{ getSubjectType(data.subject) }}</td>
+        <td>{{ data.prasang_date | date:'dd-MM-yyyy' }}</td>
+        <td>
+          <nz-tag [nzColor]="getTagColor(data.status)">
+            {{ data.status }}
+          </nz-tag>
+        </td>
+        <td>{{ data.grade || '-' }}</td>
+        <td>{{ data.details.split(' ').slice(0, 5).join(' ') }}... </td>
+        <td>{{ data.timestamp | date:'dd-MM-yy | hh:mm' }}</td>
+      </tr>
+      <tr [nzExpand]="expandSet().has(data.id)">
+        <p>
+          <strong> Details: </strong>
+        </p>
+        <span>{{ data.details }}</span>
+      </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>
+<nz-modal nzWidth="80%" [(nzVisible)]="modalVisible" nzTitle="Prasang Details"
+  [nzFooter]="null" (nzOnCancel)="modalVisible.set(false); prasang.set(undefined);">
+  <ng-container *nzModalContent>
+    @if (prasang()) {
+    <app-prasang-display [prasang]="prasang()!"></app-prasang-display>
+    }
+  </ng-container>
+</nz-modal>

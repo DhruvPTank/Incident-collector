@@ -1,0 +1,75 @@
+<nz-table
+  [nzPageSizeOptions]="[1,5,10,15,20]"
+  [nzLoading]="false"
+  [nzPageSize]="pageSize()"
+  nzShowSizeChanger
+  [nzPageIndex]="pageIndex()"
+  [nzFrontPagination]="false"
+  [nzTotal]="total()"
+  nzBordered="true"
+  [nzNoResult]="empty"
+  nzSize="middle"
+  [nzData]="prasangList()"
+  (nzQueryParams)="onPaginationChange($event)"
+  nzTableLayout="fixed">
+  <ng-template #empty>
+    <nz-empty nzNotFoundImage="simple" />
+  </ng-template>
+  <thead>
+    <tr style="text-align: center;">
+      <th nzWidth="80px">No</th>
+      <th>YTKID</th>
+      <th nzColumnKey="subject" [nzFilters]="filterSubject" [nzFilterFn]="true">
+        Subject
+      </th>
+      <th nzColumnKey="prasang_title" [nzSortFn]="true">Prasang Title</th>
+      <th nzColumnKey="prasang_date" [nzSortFn]="true">Prasang Date</th>
+      <th nzWidth="250px">Details</th>
+      <th nzColumnKey="timestamp" [nzSortFn]="true">Submission Date</th>
+      @if (status() == 'approved') {
+      <th nzColumnKey="grade" [nzSortFn]="true">Grade</th>
+      <th>Actions</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of prasangList(); track data.id;let idx = $index) {
+    <tr>
+      <td>{{idx+1}}</td>
+      <td>{{data.ytkid}}</td>
+      <td>{{ getSubjectType(data.subject) }}</td>
+      <td>{{data.prasang_title || '-'}}</td>
+      <td>{{ data.prasang_date | date:'dd-MM-yyyy' }}</td>
+      <td>{{ data.details.split(' ').slice(0, 5).join(' ') }}... </td>
+      <td>{{ data.timestamp | date:'dd-MM-yy | hh:mm' }}</td>
+      @if (status() == 'approved') {
+      <td>{{ data.grade || '-' }}</td>
+      <td>
+        <button nzTrigger="click" nz-button nz-dropdown [nzDropdownMenu]="menu">
+          <nz-icon nzType="more" />
+        </button>
+        <nz-dropdown-menu #menu="nzDropdownMenu">
+          <ul nz-menu>
+            <li nz-menu-item (click)="prasang.set(data); modalVisible.set(true)">
+              <nz-icon nzType="file" /> Open
+            </li>
+            <li nz-menu-item (click)="editPrasang(data)">
+              <nz-icon nzType="edit" /> Edit
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</nz-table>
+<nz-modal nzWidth="80%" [(nzVisible)]="modalVisible" nzTitle="Prasang Details"
+  [nzStyle]="{'border-radius': '12px'}"
+  [nzFooter]="null" (nzOnCancel)="modalVisible.set(false); prasang.set(undefined);">
+  <ng-container *nzModalContent>
+    @if (prasang()) {
+    <app-prasang-display [prasang]="prasang()!"></app-prasang-display>
+    }
+  </ng-container>
+</nz-modal>

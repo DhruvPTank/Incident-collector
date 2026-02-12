@@ -1,0 +1,7 @@
+.env
+.env.*
+*.db
+node_modules/
+uploads
+cert
+public

@@ -1,0 +1,23 @@
+<nz-card nzTitle="My Prasangs" [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate>
+    <a [href]="downloadLink" target="_blank">Export All</a>
+  </ng-template>
+  <nz-tabs>
+    <nz-tab nzTitle="Pending Prasangs">
+      <ng-template nz-tab>
+        <app-pending-prasangs></app-pending-prasangs>
+      </ng-template>
+    </nz-tab>
+    <nz-tab nzTitle="Approved Prasangs">
+      <ng-template nz-tab>
+        <app-approved-prasangs></app-approved-prasangs>
+      </ng-template>
+    </nz-tab>
+    <nz-tab nzTitle="Rejected Prasangs">
+      <ng-template nz-tab>
+        <app-approved-prasangs status="rejected"></app-approved-prasangs>
+      </ng-template>
+
+    </nz-tab>
+  </nz-tabs>
+</nz-card>
